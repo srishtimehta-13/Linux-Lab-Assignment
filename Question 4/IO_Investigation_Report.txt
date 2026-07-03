@@ -1,0 +1,61 @@
+File Access and I/O Investigation Report
+
+Open Files:
+COMMAND   PID TID TASKCMD               USER   FD      TYPE DEVICE SIZE/OFF  NODE NAME
+systemd     1                           root  cwd   unknown                       /proc/1/cwd (readlink: Permission denied)
+systemd     1                           root  rtd   unknown                       /proc/1/root (readlink: Permission denied)
+systemd     1                           root  txt   unknown                       /proc/1/exe (readlink: Permission denied)
+systemd     1                           root NOFD                                 /proc/1/fd (opendir: Permission denied)
+init        7                           root  cwd   unknown                       /proc/7/cwd (readlink: Permission denied)
+init        7                           root  rtd   unknown                       /proc/7/root (readlink: Permission denied)
+init        7                           root  txt   unknown                       /proc/7/exe (readlink: Permission denied)
+init        7                           root NOFD                                 /proc/7/fd (opendir: Permission denied)
+init        7   8 init                  root  cwd   unknown                       /proc/7/task/8/cwd (readlink: Permission denied)
+
+File Descriptor Observations:
+total 0
+lrwx------ 1 srishti srishti 64 Jul  3 15:44 0 -> /dev/pts/0
+lrwx------ 1 srishti srishti 64 Jul  3 15:44 1 -> /dev/pts/0
+lrwx------ 1 srishti srishti 64 Jul  3 15:44 2 -> /dev/pts/0
+lrwx------ 1 srishti srishti 64 Jul  3 15:44 255 -> /dev/pts/0
+Observation:
+File descriptor 0 represents standard input, 1 represents standard output, and 2 represents standard error. Descriptor 255 is used internally by the Bash shell.
+
+Output Redirection:
+Hello Linux
+Additional Text
+Observation:
+The first command created the file, while the second command appended new text without overwriting the existing contents.
+
+Error Redirection:
+ls: cannot access 'nonexistentfile': No such file or directory
+Observation:
+The error message was redirected to error.txt instead of being displayed on the terminal.
+
+Resource Limits:
+srishti@LAPTOP-TAJ91EOQ:~$ ulimit -a
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 30985
+max locked memory           (kbytes, -l) 65536
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 10240
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 30985
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+Observation:
+The system allows a maximum of 10240 open files per process. Most resource limits are set to unlimited, allowing applications to use available system resources efficiently.
+
+Explanation:
+Linux manages I/O using file descriptors. Standard input, output and error are represented by descriptors 0, 1 and 2 respectively.
+
+Conclusion:
+Redirection and file descriptors provide flexible control over application input and output streams.

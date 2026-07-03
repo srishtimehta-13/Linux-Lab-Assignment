@@ -1,0 +1,33 @@
+# Secure Project Workspace Setup – Observations
+
+### 1. `mkdir -p ProjectWorkspace/{docs,source,backup}`
+
+The command created a project workspace with three subdirectories: **docs**, **source**, and **backup**. The `-p` option ensured that parent directories were created if they did not already exist.
+
+### 2. `ls -ld ProjectWorkspace` (Before Permission Change)
+
+The command displayed the directory's initial permissions as **755 (drwxr-xr-x)**. This allowed the owner full access while the group and others had read and execute permissions.
+
+### 3. `touch ProjectWorkspace/docs/project_plan.txt`
+
+The `touch` command created an empty file inside the **docs** directory. This file can be used for storing project documentation.
+
+### 4. `umask`
+
+The `umask` value was **0022**, meaning newly created files and directories do not receive write permission for the group and others by default. This provides a reasonable level of security while allowing shared read access.
+
+### 5. `chmod 750 ProjectWorkspace`
+
+The permissions were changed to **750 (drwxr-x---)**. This gives the owner full access, allows the group to read and enter the directory, and completely blocks access for all other users.
+
+### 6. `ls -ld ProjectWorkspace` (After Permission Change)
+
+The updated permissions confirmed that the `chmod` command was successful. The new permission settings provide better protection for the project workspace.
+
+### 7. `stat ProjectWorkspace` / `ls -ld ProjectWorkspace`
+
+The ownership information showed that the directory belongs to the user **srishti** and the group **srishti**. Ownership determines who can manage permissions and modify the directory.
+
+### Overall Observation
+
+A secure project workspace was successfully created with an organized directory structure, appropriate ownership, and restricted permissions. The configured permissions help protect project files from unauthorized access while allowing controlled access to authorized users.

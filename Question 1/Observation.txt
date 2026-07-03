@@ -1,0 +1,29 @@
+# Linux Environment Verification – Observations
+
+### 1. `whoami`
+
+The `whoami` command displayed the currently logged-in user as **srishti**. This confirms the identity of the active user account in the Linux environment.
+
+### 2. `groups`
+
+The `groups` command listed all the groups associated with the user account. These groups determine the user's access permissions and privileges on the system.
+
+### 3. `echo $SHELL`
+
+The command showed that the current shell is **/bin/bash**. Bash is the default command-line interpreter used to execute Linux commands and shell scripts.
+
+### 4. `pwd`
+
+The `pwd` command displayed the current working directory as **/home/srishti**. This indicates the location from which commands are being executed.
+
+### 5. `ls -la`
+
+The `ls -la` command listed all files and directories, including hidden files, along with their permissions, ownership, file sizes, and modification dates. This provides a complete view of the contents of the current directory.
+
+### 6. `ping -c 4 google.com`
+
+The `ping` command successfully sent four ICMP packets to Google and received responses with **0% packet loss**. This confirms that the system has a working network connection and internet connectivity.
+
+### Overall Observation
+
+All commands executed successfully and verified the Linux environment. The user account information, shell, working directory, workspace contents, and network connectivity were confirmed without any errors.

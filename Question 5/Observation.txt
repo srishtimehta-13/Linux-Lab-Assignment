@@ -1,0 +1,29 @@
+# Storage Health Assessment – Observations
+
+### 1. `lsblk`
+
+The `lsblk` command displayed all available storage devices, their sizes, partitions, and mount points. It confirmed the presence of the primary storage disk, swap space, and mounted WSL storage devices.
+
+### 2. `mount`
+
+The `mount` command listed all mounted file systems along with their mount points and mount options. The output showed that the system is running in a WSL2 environment with several virtual and overlay file systems.
+
+### 3. `df -h`
+
+The `df -h` command displayed disk usage statistics in a human-readable format. The root filesystem (`/dev/sdd`) had approximately **1%** disk usage, indicating that sufficient storage space is available.
+
+### 4. `df -i`
+
+The `df -i` command showed inode utilization for each mounted filesystem. The root filesystem had only about **1%** inode usage, indicating that there are plenty of free inodes available for creating new files.
+
+### 5. `du -sh *`
+
+The `du -sh *` command displayed the disk space used by files and directories in the current working directory. This helps identify directories consuming the most storage and is useful for storage management.
+
+### 6. `vi Storage_Assessment_Report.txt`
+
+The `vi` editor was used to create and edit the storage assessment report. The report was successfully documented and saved using the Linux text editor.
+
+### Overall Observation
+
+The storage assessment showed that the system has sufficient available disk space and very low inode utilization. No storage-related issues were detected, making the system suitable for deploying new applications while continuing regular storage monitoring.

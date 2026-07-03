@@ -1,0 +1,52 @@
+Linux Environment Verification Report
+
+command: whoami
+Username: srishti
+Observation:
+Displays the currently logged-in user account. This confirms the username being used in the Linux environment.
+
+command: groups
+Groups:srishti adm cdrom sudo dip plugdev users
+Observation:
+Shows all groups associated with the current user. Group membership determines access permissions to files and resources.
+
+command: echo $SHELL
+Current Shell:/bin/bash
+Observation:
+Displays the default shell assigned to the user account. In most systems it is /bin/bash.
+
+command:  pwd
+Current Working Directory:/home/srishti
+Observation:
+Shows the absolute path of the current working directory. This helps identify the user's location in the filesystem.
+
+command: ls -la
+Files and Directories:total 36
+drwxr-x--- 5 srishti srishti 4096 Apr 27 11:09 .
+drwxr-xr-x 3 root    root    4096 Sep  8  2025 ..
+-rw------- 1 srishti srishti   20 Sep  8  2025 .bash_history
+-rw-r--r-- 1 srishti srishti  220 Sep  8  2025 .bash_logout
+-rw-r--r-- 1 srishti srishti 3771 Sep  8  2025 .bashrc
+drwx------ 2 srishti srishti 4096 Sep  8  2025 .cache
+drwxr-xr-x 2 srishti srishti 4096 Apr 27 11:09 .landscape
+-rw-rw-r-- 1 srishti srishti    0 Jul  3 15:12 .motd_shown
+-rw-r--r-- 1 srishti srishti  807 Sep  8  2025 .profile
+drwxr-xr-x 2 srishti srishti 4096 Sep  8  2025 shristi
+Observation:
+Lists all files and directories including hidden files. File permissions, ownership and timestamps are also displayed.
+
+command: ping -c 4 google.com
+Network Verification:PING google.com (172.217.174.78) 56(84) bytes of data.
+64 bytes from bom07s25-in-f14.1e100.net (172.217.174.78): icmp_seq=1 ttl=117 time=68.8 ms
+64 bytes from bom07s25-in-f14.1e100.net (172.217.174.78): icmp_seq=2 ttl=117 time=70.0 ms
+64 bytes from bom07s25-in-f14.1e100.net (172.217.174.78): icmp_seq=3 ttl=117 time=68.3 ms
+64 bytes from bom07s25-in-f14.1e100.net (172.217.174.78): icmp_seq=4 ttl=117 time=71.3 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 2997ms
+rtt min/avg/max/mdev = 68.317/69.603/71.319/1.164 ms
+Observation:
+Sends ICMP packets to verify network connectivity. Successful replies indicate internet/network access is available.
+
+Conclusion:
+The Linux environment was verified successfully. User details, shell information, workspace contents and network connectivity were confirmed.

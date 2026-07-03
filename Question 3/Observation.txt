@@ -1,0 +1,41 @@
+# File System and Link Analysis – Observations
+
+### 1. `echo "Linux Link Test" > original.txt`
+
+The command created a file named **original.txt** containing sample text. This file served as the source for creating both hard and symbolic links.
+
+### 2. `ln original.txt hardlink.txt`
+
+A hard link named **hardlink.txt** was created. Both the original file and the hard link refer to the same inode, meaning they share the same file data.
+
+### 3. `ln -s original.txt symlink.txt`
+
+A symbolic link named **symlink.txt** was created. Unlike a hard link, it stores only the path to the original file instead of sharing its inode.
+
+### 4. `ls -li`
+
+The command displayed inode numbers for all files. It showed that **original.txt** and **hardlink.txt** have the same inode number (**46419**), while **symlink.txt** has a different inode (**46420**).
+
+### 5. `stat original.txt`
+
+The `stat` command displayed detailed metadata for **original.txt**, including its inode number, file size, permissions, ownership, timestamps, and link count.
+
+### 6. `stat hardlink.txt`
+
+The metadata confirmed that **hardlink.txt** shares the same inode and link count as **original.txt**, proving that both names point to the same physical file.
+
+### 7. `stat symlink.txt`
+
+The metadata showed that **symlink.txt** is a symbolic link with its own inode. Instead of storing file data, it points to the pathname of **original.txt**.
+
+### 8. `rm original.txt`
+
+Deleting the original file removed only its directory entry. The actual file data remained available through the hard link because another reference to the inode still existed.
+
+### 9. `cat hardlink.txt` and `cat symlink.txt`
+
+After deleting the original file, **hardlink.txt** continued to display the file contents because it still referenced the inode. **symlink.txt** became a broken link since its target file no longer existed.
+
+### Overall Observation
+
+The experiment clearly demonstrated the difference between hard links and symbolic links. Hard links share the same inode and continue working even after the original file is deleted, whereas symbolic links store only the file path and become invalid when the original file is removed.

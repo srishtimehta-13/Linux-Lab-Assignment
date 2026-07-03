@@ -1,0 +1,21 @@
+Project Workspace Setup Report
+
+Directory Structure:
+ProjectWorkspace/
+ ├── docs
+ ├── source
+ └── backup
+
+Umask Value:0022
+
+Permissions Before:drwxr-xr-x 5 srishti srishti 4096 Jul  3 15:24 ProjectWorkspace
+
+Permissions After:drwxr-x--- 5 srishti srishti 4096 Jul  3 15:24 ProjectWorkspace
+
+Ownership:drwxr-x--- 5 srishti srishti 4096 Jul  3 15:24 ProjectWorkspace
+
+Security Explanation:
+Permission 750 ensures only authorized users can access project data while preventing unauthorized access from other users.
+
+Conclusion:
+The secure workspace was created successfully with controlled access permissions.

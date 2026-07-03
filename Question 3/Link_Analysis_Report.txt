@@ -1,0 +1,54 @@
+File System Link Analysis Report
+
+Inode Information:
+total 16
+49285 drwxr-x--- 5 srishti srishti 4096 Jul  3 15:24 ProjectWorkspace
+46419 -rw-r--r-- 2 srishti srishti   16 Jul  3 15:29 hardlink.txt
+46419 -rw-r--r-- 2 srishti srishti   16 Jul  3 15:29 original.txt
+49305 drwxr-xr-x 2 srishti srishti 4096 Sep  8  2025 shristi
+46420 lrwxrwxrwx 1 srishti srishti   12 Jul  3 15:29 symlink.txt -> original.txt
+Observation:
+Displays inode numbers. Original and hard link share the same inode while symbolic link has a different inode.
+
+
+Hard Link:
+Shares same inode as original file.
+
+Symbolic Link:
+Stores pathname of original file.
+
+Effect of Deleting Original File:
+Hard link continues to work.
+Symbolic link becomes broken.
+
+Metadata:
+ stat original.txt
+stat hardlink.txt
+stat symlink.txt
+  File: original.txt
+  Size: 16              Blocks: 8          IO Block: 4096   regular file
+Device: 8,48    Inode: 46419       Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1000/ srishti)   Gid: ( 1000/ srishti)
+Access: 2026-07-03 15:29:11.973778593 +0000
+Modify: 2026-07-03 15:29:11.973778593 +0000
+Change: 2026-07-03 15:29:18.993969142 +0000
+ Birth: 2026-07-03 15:29:11.973778593 +0000
+  File: hardlink.txt
+  Size: 16              Blocks: 8          IO Block: 4096   regular file
+Device: 8,48    Inode: 46419       Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1000/ srishti)   Gid: ( 1000/ srishti)
+Access: 2026-07-03 15:29:11.973778593 +0000
+Modify: 2026-07-03 15:29:11.973778593 +0000
+Change: 2026-07-03 15:29:18.993969142 +0000
+ Birth: 2026-07-03 15:29:11.973778593 +0000
+  File: symlink.txt -> original.txt
+  Size: 12              Blocks: 0          IO Block: 4096   symbolic link
+Device: 8,48    Inode: 46420       Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/ srishti)   Gid: ( 1000/ srishti)
+Access: 2026-07-03 15:29:32.775532019 +0000
+Modify: 2026-07-03 15:29:27.738081511 +0000
+Change: 2026-07-03 15:29:27.738081511 +0000
+ Birth: 2026-07-03 15:29:27.738081511 +0000
+
+Conclusion:
+Hard links reference the same inode whereas symbolic links reference a pathname. Deleting the original file affects symbolic links but not hard links.
